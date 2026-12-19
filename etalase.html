@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product &amp; Karya Desa Batannyuh | SABDA Desa Batannyuh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap">
+  <script>
+    try {
+      if (localStorage.getItem('sabda_theme_v2') === '"dark"') document.documentElement.setAttribute('data-theme', 'dark');
+      var sabdaNavTs = Number(sessionStorage.getItem('sabda_nav_ts') || 0);
+      if (sabdaNavTs && (Date.now() - sabdaNavTs) < 6000) document.documentElement.classList.add('is-sabda-entering');
+    } catch (_e) {}
+    if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      document.documentElement.classList.add('has-reveal');
+    }
+  </script>
+  <link rel="stylesheet" href="assets/portal.css">
+  <link rel="stylesheet" href="assets/sabda-motion.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+  <nav class="portal-nav" id="portalNav" aria-label="Navigasi Utama SABDA">
+    <div class="portal-nav-inner">
+      <div class="pill-wing pill-left">
+        <a class="theme-btn" href="index.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+          <span>Menu Awal</span>
+        </a>
+        <div class="portal-links">
+          <a href="beranda.html">Home</a>
+          <a href="catatan.html">Empowerment</a>
+        </div>
+      </div>
+
+      <button type="button" class="pill-brand-core" id="pillBrandToggle" aria-expanded="false">
+        <img src="assets/sabda-logo.png?v=2" alt="" width="38" height="38" class="pill-logo">
+        <span class="pill-brand-title">SABDA</span>
+        <svg class="pill-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" />
+        </svg>
+        <span class="sr-only"> Desa Batannyuh, klik untuk menampilkan judul karya tulis</span>
+      </button>
+
+      <div class="pill-wing pill-right">
+        <div class="portal-links">
+          <a href="etalase.html" aria-current="page">Product</a>
+          <a href="pojok-pemuda.html">Yowana Corner</a>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggle" aria-pressed="true" aria-label="Ganti ke tema Night">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <span id="themeLabel">Night</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section" aria-labelledby="heading-etalase">
+      <div class="section-head is-stacked">
+        <div>
+          <span class="section-kicker">Product · Karya &amp; Potensi Batannyuh</span>
+          <h1 id="heading-etalase">Cerita di Balik Karya &amp; Potensi Desa</h1>
+        </div>
+        <p class="section-lead">Mengenal asal bahan, peran pemuda pengolah, manfaat lingkungan, serta potensi nilai jual dari karya derivative products limbah desa dan potensi UMKM maupun wisata khas Desa Batannyuh.</p>
+      </div>
+
+      <div class="etalase-controls">
+        <div class="filter-row" role="group" aria-label="Filter kategori promosi">
+          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">Semua Karya &amp; Potensi</button>
+          <button type="button" class="filter-btn" data-cat="sirkular" aria-pressed="false">Derivative Products</button>
+          <button type="button" class="filter-btn" data-cat="lapak" aria-pressed="false">Village Potential</button>
+        </div>
+
+        <div class="field" style="margin-bottom:0; min-width: min(100%, 290px);">
+          <label for="productSearch">Cari karya, bahan awal, atau kelompok penggerak</label>
+          <input type="search" id="productSearch" placeholder="Cari jamu, ukir kayu, subak, yeh sungi...">
+        </div>
+      </div>
+
+      <div class="etalase-layout">
+        <div>
+          <div id="productLoading" class="skel-cards" role="status" hidden>
+            <span class="skel-status-text">Menyiapkan kisah karya dan potensi Batannyuh...</span>
+            <div class="skel-card">
+              <div class="skel-box skel-media-box"></div>
+              <div class="skel-box skel-line w-sm"></div>
+              <div class="skel-box skel-line w-lg"></div>
+              <div class="skel-box skel-line"></div>
+              <div class="skel-card-foot">
+                <div class="skel-box skel-line w-sm"></div>
+                <div class="skel-box skel-btn-box"></div>
+              </div>
+            </div>
+            <div class="skel-card">
+              <div class="skel-box skel-media-box"></div>
+              <div class="skel-box skel-line w-sm"></div>
+              <div class="skel-box skel-line w-lg"></div>
+              <div class="skel-box skel-line"></div>
+              <div class="skel-card-foot">
+                <div class="skel-box skel-line w-sm"></div>
+                <div class="skel-box skel-btn-box"></div>
+              </div>
+            </div>
+            <div class="skel-card">
+              <div class="skel-box skel-media-box"></div>
+              <div class="skel-box skel-line w-sm"></div>
+              <div class="skel-box skel-line w-lg"></div>
+              <div class="skel-box skel-line"></div>
+              <div class="skel-card-foot">
+                <div class="skel-box skel-line w-sm"></div>
+                <div class="skel-box skel-btn-box"></div>
+              </div>
+            </div>
+            <div class="skel-card">
+              <div class="skel-box skel-media-box"></div>
+              <div class="skel-box skel-line w-sm"></div>
+              <div class="skel-box skel-line w-lg"></div>
+              <div class="skel-box skel-line"></div>
+              <div class="skel-card-foot">
+                <div class="skel-box skel-line w-sm"></div>
+                <div class="skel-box skel-btn-box"></div>
+              </div>
+            </div>
+          </div>
+          <div class="product-list" id="productGrid"></div>
+          <div class="panel" id="productEmpty" hidden style="text-align:center;">
+            <p style="margin:0 0 12px;">Tidak ada karya atau potensi desa yang cocok dengan kata kunci tersebut.</p>
+            <button type="button" class="btn btn-secondary" id="resetProductFilter">Tampilkan Semua Karya</button>
+          </div>
+        </div>
+
+        <aside class="cart-panel spotlight-panel" aria-labelledby="cartHeading">
+          <div class="spotlight-media" id="promoMedia"></div>
+          <span class="tag-real" id="promoBadge">Sorotan Kisah Desa</span>
+          <h2 id="cartHeading" style="margin:12px 0 6px; font-size:21px; line-height:1.25;">Media Tanam Serbuk Kayu Ukir + Kompos</h2>
+          <p id="promoDesc" style="margin:0 0 16px; font-size:14px; color:var(--text-muted); line-height:1.5;"></p>
+
+          <ol class="story-stages" aria-label="Alur pemberdayaan dan cerita karya">
+            <li>
+              <span class="stage-step">01</span>
+              <div>
+                <strong>Bahan &amp; Potensi Awal</strong>
+                <span id="promoOrigin">-</span>
+              </div>
+            </li>
+            <li>
+              <span class="stage-step">02</span>
+              <div>
+                <strong>Peran Pemuda &amp; Warga Pengolah</strong>
+                <span id="promoMaker">-</span>
+              </div>
+            </li>
+            <li>
+              <span class="stage-step">03</span>
+              <div>
+                <strong>Potensi Nilai Jual &amp; Dampak Desa</strong>
+                <span id="promoImpact">-</span>
+              </div>
+            </li>
+            <li>
+              <span class="stage-step">04</span>
+              <div>
+                <strong>Lokasi Pengenalan di Batannyuh</strong>
+                <span id="promoContact">-</span>
+              </div>
+            </li>
+          </ol>
+
+          <div class="spotlight-actions">
+            <a class="btn btn-primary" href="index.html#peta-3d">Lihat Lokasi di Peta 3D</a>
+            <a class="btn btn-secondary" href="catatan.html">Pelajari Skema Empowerment</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <section class="sabda-contact-band" id="contact-us" aria-labelledby="contactUsTitle">
+    <div class="sabda-contact-inner">
+      <div class="sabda-contact-head">
+        <div>
+          <span class="sabda-contact-kicker">Terhubung dengan Desa Batannyuh</span>
+          <h2 id="contactUsTitle">Contact Us</h2>
+        </div>
+        <p class="sabda-contact-sub">Saluran informasi resmi Pemerintah Desa Batannyuh dan koordinasi inisiatif ekonomi sirkular bersama warga.</p>
+      </div>
+      <div class="sabda-contact-grid">
+        <div class="sabda-contact-card">
+          <span class="sabda-contact-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email Resmi Desa
+          </span>
+          <strong>kantorperbekelbatannyuh@gmail.com</strong>
+          <a class="sabda-contact-link" href="mailto:kantorperbekelbatannyuh@gmail.com">Kirim Email ↗</a>
+        </div>
+        <div class="sabda-contact-card">
+          <span class="sabda-contact-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            Portal Resmi Desa
+          </span>
+          <strong>batannyuh.desa.id</strong>
+          <a class="sabda-contact-link" href="https://batannyuh.desa.id/" target="_blank" rel="noopener">Kunjungi Situs ↗</a>
+        </div>
+        <div class="sabda-contact-card">
+          <span class="sabda-contact-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+            Kantor Perbekel
+          </span>
+          <strong>Jl. Wisnu Marga No.83, Desa Batannyuh, Kec. Marga, Kab. Tabanan</strong>
+          <a class="sabda-contact-link" href="index.html#peta-3d">Lihat di Peta 3D</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <strong style="color:var(--text); font-size:16px;">SABDA (Sinergi Aksi Batannyuh Dukung Arus Sirkular)</strong>
+      <p style="margin:6px 0 4px;">Kantor Perbekel: Banjar Dinas Batannyuh Kelod, Kecamatan Marga, Kabupaten Tabanan, Bali.</p>
+      <p style="margin:0;">Referensi profil desa nyata &amp; Lapak Desa: <a href="https://batannyuh.desa.id/" target="_blank" rel="noopener">batannyuh.desa.id</a>.</p>
+    </div>
+    <div>
+      <a class="btn btn-secondary" href="index.html">Kembali ke Menu Awal</a>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Navigasi Cepat Seluler">
+    <a href="beranda.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
+      <span>Home</span>
+    </a>
+    <a href="catatan.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" /><rect x="14" y="4" width="6" height="6" /><rect x="4" y="14" width="6" height="6" /><path d="M14 14h6v6h-6z" /></svg>
+      <span>Empowerment</span>
+    </a>
+    <a href="etalase.html" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z" /><path d="M9 7V5a3 3 0 0 1 6 0v2" /></svg>
+      <span>Product</span>
+    </a>
+    <a href="pojok-pemuda.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V10" /><path d="M12 14c-4 0-6-3-6-7 4 0 6 3 6 7z" /><path d="M12 11c4 0 6-3 6-7-4 0-6 3-6 7z" /></svg>
+      <span>Yowana Corner</span>
+    </a>
+  </nav>
+
+  <script defer src="assets/sabda-app.js"></script>
+  <script defer src="assets/sabda-motion.js"></script>
+</body>
+</html>
